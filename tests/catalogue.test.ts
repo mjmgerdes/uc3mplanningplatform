@@ -46,7 +46,9 @@ describe('catalogue extraction', () => {
 
   it('never commits private material to the public repository', () => {
     const tracked = execFileSync('git', ['ls-files'], { encoding: 'utf8' }).split('\n')
-    expect(tracked.filter((f) => /UC3M\.html|personal\.local|public\/evidence|backup.*\.json|^\.env/.test(f))).toEqual([])
+    expect(tracked.filter((f) => /UC3M\.html|personal\.local|public\/evidence|backup.*\.json|^\.env(?!\.example$)/.test(f))).toEqual([])
+    // The template may list setting names, never values.
+    expect(readFileSync('.env.example', 'utf8').split('\n').filter((l) => /^[^#=]+=./.test(l))).toEqual([])
   })
 })
 
