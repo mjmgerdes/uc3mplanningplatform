@@ -89,7 +89,7 @@ interface Session {
 
 export function parseOfficialPage(
   html: string,
-  options: { url?: string | null; importedAt: string },
+  options: { url?: string | null; importedAt: string; /** When the page was copied or saved. */ verifiedAt?: string },
 ): OfficialPageResult {
   const result: OfficialPageResult = { groups: [], errors: [], warnings: [] }
   const doc = new DOMParser().parseFromString(html, 'text/html')
@@ -210,7 +210,7 @@ export function parseOfficialPage(
         provenance: {
           source: 'uc3m-public-timetable',
           url: options.url ?? null,
-          verifiedAt: options.importedAt,
+          verifiedAt: options.verifiedAt ?? options.importedAt,
           importedAt: options.importedAt,
           note: null,
         },

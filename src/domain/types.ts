@@ -136,7 +136,7 @@ export type MajorCreditType = 'exact' | 'major-exception' | 'none'
 /** Stage 2: Psychology Department approval for the course to count toward BCN. */
 export interface MajorApproval extends Petition {
   creditType: MajorCreditType | null
-  /** The wording of the approval, e.g. "PSYCH 240" or "BCN Advanced Course". */
+  /** The wording of the approval, e.g. a course number or "Advanced Course". */
   countsAs: string
   /** Psychology in-residence credits granted. Null = not addressed. */
   residencyCredits: number | null
