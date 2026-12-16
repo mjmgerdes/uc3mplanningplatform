@@ -145,7 +145,7 @@ export function CourseDrawer({ code }: { code: string }) {
         <dl className="pairs">
           <dt>LSA transfer</dt>
           <dd><Status status={lsa?.status ?? 'not-started'} /> {lsa?.umCredits != null ? `${lsa.umCredits} UM credits` : 'UM credits not verified'}</dd>
-          <dt>BCN major</dt>
+          <dt>Major</dt>
           <dd><Status status={major?.status ?? 'not-started'} /> {major?.countsAs}</dd>
         </dl>
         <button onClick={() => { setOpenCourse(null); go('transfer') }}>Open transfer tracker</button>

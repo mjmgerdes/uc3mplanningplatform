@@ -69,7 +69,7 @@ describe('main workflow', () => {
     const user = userEvent.setup()
     const store = open('transfer')
     await user.type(screen.getByRole('combobox', { name: 'Track a course' }), '19770{Enter}')
-    const stage = screen.getByRole('group', { name: /Psychology Department/ })
+    const stage = screen.getByRole('group', { name: /Major approval/ })
     await user.selectOptions(within(stage).getByLabelText('Status'), 'approved')
     const s = store.getSnapshot().state
     expect(s.majorApprovals[0]).toMatchObject({ courseCode: '19770', status: 'approved' })

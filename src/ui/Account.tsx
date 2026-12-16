@@ -1,8 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { AccountSync } from '../store/accountSync.ts'
-import { initialState } from '../store/defaults.ts'
+import { initialState, SEED_GROUPS } from '../store/defaults.ts'
 import type { AccountService, User } from '../store/supabase.ts'
 import { PlannerProvider } from './context.tsx'
+import { WeekCalendar } from './WeekCalendar.tsx'
 
 interface Account {
   user: User
@@ -71,15 +72,16 @@ export function AccountGate({ connect, children, reload = () => window.location.
     )
   return (
     <main className="gate">
-      <span className="brand">Madrid Planner <small>Spring 2027</small></span>
+      <div className="gate-text">
+      <span className="brand">Madrid Planner</span>
       {view.at === 'loading' && <p role="status">Opening your planner…</p>}
       {view.at === 'signed-out' && (
         <>
-          <h1>Plan your UC3M semester</h1>
-          <p>Search 474 courses, build a timetable without clashes, and track transfer approvals. Your plans are saved to your account, so they follow you between devices.</p>
+          <h1>Plan your spring at UC3M</h1>
+          <p>Search the English and bilingual courses, fit them into a week without clashes, and keep track of what transfers home.</p>
           <button className="primary" onClick={() => service?.signIn().catch((error: unknown) => setView({ at: 'signed-out', error: message(error) }))}>Sign in with Google</button>
           {view.error && <p className="error" role="alert">{view.error}</p>}
-          <p className="muted">Google shares your name, email and profile picture with this site. Other people using it cannot see your plans. <a href="/privacy.html">Privacy</a></p>
+          <p className="small">Your plans are saved to your account. Other people using the site cannot see them. <a href="/privacy.html">Privacy</a></p>
         </>
       )}
       {view.at === 'failed' && (
@@ -93,6 +95,8 @@ export function AccountGate({ connect, children, reload = () => window.location.
           </div>
         </>
       )}
+      </div>
+      <SampleWeek />
     </main>
   )
 }
@@ -106,6 +110,19 @@ async function leave({ sync, service }: Pick<Account, 'sync' | 'service'>) {
     window.alert(`Sign-out did not finish: ${message(error)}`)
     window.location.reload()
   }
+}
+
+const SAMPLE = SEED_GROUPS.filter((g) => ['16637:55:Getafe', '16641:55:Getafe', '19615:56:Getafe'].includes(g.id))
+const SAMPLE_COLORS = new Map(SAMPLE.map((g, i) => [g.courseCode, i]))
+
+/** Real classes from UC3M's published timetable, shown as a picture of what the app makes. */
+function SampleWeek() {
+  return (
+    <figure className="gate-week">
+      <div inert aria-hidden="true"><WeekCalendar groups={SAMPLE} colors={SAMPLE_COLORS} blocks={[]} conflicts={[]} monday={null} /></div>
+      <figcaption>A real week in Getafe: three Spring 2027 courses that fit together.</figcaption>
+    </figure>
+  )
 }
 
 const STATUS = { saved: 'Saved', saving: 'Saving…', offline: 'Not synced', conflict: 'Needs a choice' }

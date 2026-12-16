@@ -13,7 +13,7 @@ const NO_FILTERS = {
   freeDays: [] as Weekday[], startFrom: '', endBy: '', difficulty: '', favorites: false, timetable: false,
 }
 type Filters = typeof NO_FILTERS
-type SortKey = 'code' | 'title' | 'ects' | 'campus' | 'language' | 'year' | 'degrees' | 'groups' | 'lsa' | 'major' | 'difficulty'
+type SortKey = 'code' | 'title' | 'ects' | 'campus' | 'language' | 'year' | 'groups' | 'lsa' | 'major' | 'difficulty'
 
 // Kept for the session so the view survives moving between pages.
 let remembered: { filters: Filters; sort: { key: SortKey; dir: 1 | -1 } } = { filters: NO_FILTERS, sort: { key: 'code', dir: 1 } }
@@ -93,7 +93,6 @@ export function CataloguePage() {
         case 'campus': return c.campuses.join()
         case 'language': return c.languages.join()
         case 'year': return c.years[0] ?? 9
-        case 'degrees': return c.listings.length
         case 'groups': return groupsByCourse.get(c.code)?.length ?? 0
         case 'lsa': return STATUS_ORDER.indexOf(petitionStatus(lsa.get(c.code)))
         case 'major': return STATUS_ORDER.indexOf(petitionStatus(major.get(c.code)))
@@ -108,6 +107,7 @@ export function CataloguePage() {
     return { rows: matches, unknownTimes: unknown }
   }, [f, sort, state, lsa, major, groupsByCourse, timeFilter])
 
+  const [filtersOpen, setFiltersOpen] = useState(false)
   const toggle = (code: string) => {
     if (!target) {
       update('Add course', (s) => addSchedule(s, addCourse(makeSchedule('My schedule'), code)))
@@ -143,8 +143,9 @@ export function CataloguePage() {
 
   return (
     <div className="catalogue">
-      <aside className="filters" aria-label="Filters">
-        <input type="search" autoFocus aria-label="Search code, title or degree" placeholder="Search code, title or degree" value={filters.q} onChange={(e) => setFilters({ q: e.target.value })} />
+      <aside className="filters" aria-label="Filters" data-open={filtersOpen || undefined}>
+        <input type="search" autoFocus={window.innerWidth > 800} aria-label="Search code, title or degree" placeholder="Search code, title or degree" value={filters.q} onChange={(e) => setFilters({ q: e.target.value })} />
+        <button className="filters-toggle" aria-expanded={filtersOpen} onClick={() => setFiltersOpen(!filtersOpen)}>{filtersOpen ? 'Hide filters' : 'More filters'}</button>
         <div className="filter-grid">
           <div className="wide">{select('degree', 'Degree program', degrees.map(([c, n]) => [c, `${n} (${c})`]))}</div>
           {select('campus', 'Campus', [['Getafe', 'Getafe'], ['Leganés', 'Leganés']])}
@@ -155,7 +156,7 @@ export function CataloguePage() {
         <h2>Approval and degree progress</h2>
         <div className="filter-grid">
           {select('lsa', 'LSA transfer', statuses)}
-          {select('major', 'BCN approval', statuses)}
+          {select('major', 'Major approval', statuses)}
           {select('distribution', 'Distribution', distributions.map((d) => [d, d]))}
           {select('difficulty', 'Difficulty', [1, 2, 3, 4].map((n) => [String(n), `${n} or easier`]))}
           <div className="wide">{select('requirement', 'Could count toward', state.requirements.map((r) => [r.id, r.label]))}</div>
@@ -208,10 +209,9 @@ export function CataloguePage() {
                 {heading('campus', 'Campus')}
                 {heading('language', 'Language')}
                 {heading('year', 'Year')}
-                {heading('degrees', 'Degrees', 'num')}
                 {heading('groups', 'Class times')}
                 {heading('lsa', 'LSA')}
-                {heading('major', 'BCN')}
+                {heading('major', 'Major')}
                 {heading('difficulty', 'Diff.', 'num')}
                 <th aria-label="Add to schedule" />
               </tr>
@@ -232,8 +232,7 @@ export function CataloguePage() {
                     <td>{c.campuses.join(', ')}</td>
                     <td>{c.languages.join(', ')}</td>
                     <td>{c.years.join(', ') || '–'}</td>
-                    <td className="num" title={c.listings.map((l) => l.degreeName).join('\n')}>{c.listings.length}</td>
-                    <td>{groups.length ? `${groups.length} gr. ${days.map(dayShort).join(' ')}` : <span className="muted">Not recorded</span>}</td>
+                    <td>{groups.length ? `${groups.length} gr. ${days.map(dayShort).join(' ')}` : <span className="muted" title="No class times recorded">–</span>}</td>
                     <td>{lsa.has(c.code) && <Status status={lsa.get(c.code)!.status} />}</td>
                     <td>{m && <span title={m.countsAs}><Status status={m.status} /></span>}</td>
                     <td className="num">{note?.difficulty ?? ''}</td>

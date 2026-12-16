@@ -127,7 +127,7 @@ function Manual() {
                   <button className="link grow" onClick={() => setOpenCourse(item.courseCode)}>{titleOf(item.courseCode)}</button>
                   <button disabled={item.courseLocked} title={item.courseLocked ? 'Unlock the course to remove it' : undefined} aria-label={`Remove ${item.courseCode}`} onClick={() => edit(`Remove ${item.courseCode}`, (s) => ops.removeCourse(s, item.courseCode))}>Remove</button>
                 </div>
-                <p className="sub"><code>{item.courseCode}</code> {course?.ects} ECTS, {course?.campuses.join(' or ')}</p>
+                <p className="sub"><code>{item.courseCode}</code>, {course?.ects} ECTS, {course?.campuses.join(' or ')}</p>
                 {options.length ? (
                   <select
                     aria-label={`Group for ${item.courseCode}`}

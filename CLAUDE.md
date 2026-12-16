@@ -65,5 +65,7 @@ The GitHub repository is **public**. Git-ignored and never to be committed: `UC3
 
 - Relative imports include `.ts`/`.tsx` (Node runs `scripts/` directly). No enums or parameter properties.
 - State changes go through `store.update(label, fn)`; the label is the undo text. Pass a merge key for typing.
+- Look: UC3M-week-as-metro-signage. One typeface (Archivo, narrow width for headings), a solid blue header, and solid course colors (`.color-0` to `.color-7`) shared by course cards, calendar and generator. No monospace, pale tints, or left-border accents.
+- Wording stays generic for any major: "major approval", never a specific department.
 - UI copy: sentence case, plain words, say what is unknown.
 - Run `npm run check` before committing. Work on `main`, never force-push.

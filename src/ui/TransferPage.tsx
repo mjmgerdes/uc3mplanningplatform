@@ -7,7 +7,7 @@ import { usePlanner } from './context.tsx'
 
 const DISTRIBUTIONS = [['SS', 'Social Science'], ['NS', 'Natural Science'], ['HU', 'Humanities'], ['MSA', 'Math and Symbolic Analysis'], ['CE', 'Creative Expression'], ['ID', 'Interdisciplinary']] as const
 const CREDIT_LABEL: Record<CreditType, string> = { exact: 'Exact UM course', departmental: 'Departmental credit', none: 'No credit' }
-const MAJOR_LABEL: Record<MajorCreditType, string> = { exact: 'Counts as a specific course', 'major-exception': 'BCN major exception', none: 'Does not count' }
+const MAJOR_LABEL: Record<MajorCreditType, string> = { exact: 'Counts as a specific course', 'major-exception': 'Major exception', none: 'Does not count' }
 
 const basePetition = (courseCode: string) => ({
   courseCode, status: 'not-started' as const, submittedAt: null, decidedAt: null, link: '', notes: '', evidence: '', requirementIds: [],
@@ -71,20 +71,20 @@ export function TransferPage() {
   const lsa = (code && state.transferEvaluations.find((t) => t.courseCode === code)) || newTransfer(code ?? '')
   const major = (code && state.majorApprovals.find((m) => m.courseCode === code)) || newMajor(code ?? '')
   const setLsa = (change: Partial<TransferEvaluation>, key: string) => code && update('Edit LSA transfer', (s) => ({ ...s, transferEvaluations: upsert(s.transferEvaluations, code, newTransfer, change) }), `lsa-${code}-${key}`)
-  const setMajor = (change: Partial<MajorApproval>, key: string) => code && update('Edit BCN approval', (s) => ({ ...s, majorApprovals: upsert(s.majorApprovals, code, newMajor, change) }), `major-${code}-${key}`)
+  const setMajor = (change: Partial<MajorApproval>, key: string) => code && update('Edit major approval', (s) => ({ ...s, majorApprovals: upsert(s.majorApprovals, code, newMajor, change) }), `major-${code}-${key}`)
 
   return (
     <div className="page full transfer">
       <section>
-        <div className="toolbar"><h1>Transfer Tracker</h1></div>
-        <p className="lede">A course needs two separate approvals: LSA decides whether it transfers, then the Psychology Department decides whether it counts toward BCN.</p>
+        <h1>Transfer Tracker</h1>
+        <p className="lede">A course needs two separate approvals: LSA decides whether it transfers, then your department decides whether it counts toward your major.</p>
         <div className="row">
           <CoursePicker label="Track a course" exclude={codes} onPick={(c) => track([c])} />
           {untracked.length > 0 && <button onClick={() => track(untracked)}>Track {untracked.length} from my schedules</button>}
         </div>
         <div className="table-scroll">
           <table className="courses">
-            <thead><tr><th>Course</th><th>1. LSA transfer</th><th>UM credit</th><th>2. BCN approval</th><th>Counts as</th></tr></thead>
+            <thead><tr><th>Course</th><th>1. LSA transfer</th><th>UM credit</th><th>2. Major approval</th><th>Counts as</th></tr></thead>
             <tbody>
               {codes.map((c) => {
                 const t = state.transferEvaluations.find((x) => x.courseCode === c)
@@ -131,7 +131,7 @@ export function TransferPage() {
             </div>
           </fieldset>
           <fieldset>
-            <legend>2. Psychology Department approval for BCN</legend>
+            <legend>2. Major approval from your department</legend>
             <div className="form-grid">
               <StatusSelect value={major.status} onChange={(status) => setMajor({ status }, 'status')} />
               <Field label="Type of approval">

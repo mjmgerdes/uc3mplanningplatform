@@ -7,7 +7,7 @@ import { usePlanner } from './context.tsx'
 import { trackedCodes } from './TransferPage.tsx'
 
 function describe(c: CourseCoverage, r: Requirement): string {
-  const stages = r.stages.map((s) => `${s === 'lsa' ? 'LSA' : 'BCN'} ${PETITION_LABEL[s === 'lsa' ? c.lsa : c.major].toLowerCase()}`).join(', ')
+  const stages = r.stages.map((s) => `${s === 'lsa' ? 'LSA' : 'major'} ${PETITION_LABEL[s === 'lsa' ? c.lsa : c.major].toLowerCase()}`).join(', ')
   return r.unit === 'credits' ? `${stages}; ${c.credits === null ? 'credits not verified' : `${c.credits} credits`}` : stages
 }
 
@@ -37,7 +37,7 @@ function RequirementEditor({ r, onClose }: { r: Requirement; onClose: () => void
         <Field label="Amount still needed" hint="Leave empty if not confirmed."><input type="number" min={0} step={0.5} value={r.needed ?? ''} onChange={(e) => set({ needed: numberOrNull(e.target.value) }, 'needed')} /></Field>
         <Field label="Approval needed from">
           <select value={r.stages.join('+')} onChange={(e) => set({ stages: e.target.value.split('+') as Requirement['stages'] }, 'stages')}>
-            <option value="lsa+major">LSA and Psychology</option><option value="lsa">LSA only</option><option value="major">Psychology only</option>
+            <option value="lsa+major">LSA and my major</option><option value="lsa">LSA only</option><option value="major">My major only</option>
           </select>
         </Field>
         {r.unit === 'credits' && (
@@ -101,7 +101,7 @@ export function GraduationPage() {
           )
         })}
       </ul>
-      {!coverage.length && <p className="empty">No requirements yet.</p>}
+      {!coverage.length && <p className="empty">No requirements yet. Add what you still need for your degree, such as a distribution area or an upper-level course, and this page shows which UC3M courses could cover it.</p>}
       <div className="row">
         <button onClick={() => {
           const id = newId('requirement')

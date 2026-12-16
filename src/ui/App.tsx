@@ -55,7 +55,7 @@ export function App() {
   return (
     <>
       <header className="topbar">
-        <span className="brand">Madrid Planner <small>Spring 2027</small></span>
+        <a className="brand" href="#/builder">Madrid Planner</a>
         <nav aria-label="Main">
           {PAGES.map(([id, label]) => (
             <a key={id} href={`#/${id}`} aria-current={page === id ? 'page' : undefined}>
