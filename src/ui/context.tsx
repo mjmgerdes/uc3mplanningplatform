@@ -40,7 +40,10 @@ export function PlannerProvider({ store, children }: { store: PlannerStore; chil
   const [page, setPage] = useState<Page>(readPage)
   const [openCourse, setOpenCourse] = useState<string | null>(null)
   useEffect(() => {
-    const onHash = () => setPage(readPage())
+    const onHash = () => {
+      setPage(readPage())
+      setOpenCourse(null)
+    }
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
