@@ -5,7 +5,7 @@ import type { ScheduleCheck } from '../domain/conflicts.ts'
 import type { PetitionStatus } from '../domain/types.ts'
 
 export const PETITION_LABEL: Record<PetitionStatus, string> = {
-  'not-started': 'Not started',
+  'not-started': 'Not recorded',
   preparing: 'Preparing',
   submitted: 'Submitted',
   'more-info': 'More info needed',

@@ -5,6 +5,8 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { App } from '../src/ui/App.tsx'
 import { PlannerProvider } from '../src/ui/context.tsx'
 import { initialState } from '../src/store/defaults.ts'
+import { addSchedule, makeSchedule } from '../src/domain/scheduleOps.ts'
+import { serialize } from '../src/store/persistence.ts'
 import { PlannerStore } from '../src/store/store.ts'
 
 function open(page: string) {
@@ -72,5 +74,37 @@ describe('main workflow', () => {
     const s = store.getSnapshot().state
     expect(s.majorApprovals[0]).toMatchObject({ courseCode: '19770', status: 'approved' })
     expect(s.transferEvaluations[0]).toMatchObject({ courseCode: '19770', status: 'not-started', umCredits: null })
+  })
+
+  it('restores a backup file, and leaves data alone when the file is damaged', async () => {
+    const user = userEvent.setup()
+    const store = open('data')
+    const before = store.getSnapshot().state
+    const changed = addSchedule(before, makeSchedule('From backup'))
+    const input = screen.getByLabelText(/Restore a backup/)
+    await user.upload(input, new File(['{"app":"uc3m-planner"'], 'bad.json', { type: 'application/json' }))
+    expect(await screen.findByText(/Nothing was changed/)).toBeTruthy()
+    expect(store.getSnapshot().state).toBe(before)
+    await user.upload(input, new File([serialize(changed)], 'good.json', { type: 'application/json' }))
+    expect(await screen.findByText(/Restored 1 schedules/)).toBeTruthy()
+    expect(store.getSnapshot().state).toEqual(changed)
+  })
+
+  it('adds a group by hand, unverified unless the user says it was checked', async () => {
+    const user = userEvent.setup()
+    const store = open('catalogue')
+    await user.clear(screen.getByRole('searchbox', { name: /Search code/ }))
+    await user.type(screen.getByRole('searchbox', { name: /Search code/ }), '19770')
+    await user.click(screen.getByRole('button', { name: 'Neurobiology of cognition' }))
+    await user.click(screen.getByRole('button', { name: 'Add a group by hand' }))
+    await user.type(screen.getByLabelText('Group number'), '99')
+    fireEvent.change(screen.getByLabelText('Start'), { target: { value: '09:00' } })
+    fireEvent.change(screen.getByLabelText('End'), { target: { value: '10:30' } })
+    await user.type(screen.getByLabelText('Teaching weeks'), '1-3')
+    await user.click(screen.getByRole('button', { name: 'Use weeks' }))
+    await user.click(screen.getByRole('button', { name: 'Save group' }))
+    const g = store.getSnapshot().state.groups.find((x) => x.courseCode === '19770')!
+    expect(g).toMatchObject({ label: '99', campus: null, provenance: { source: 'manual', verifiedAt: null } })
+    expect(g.meetings[0]!.dateRanges).toEqual([{ start: '2027-01-25', end: '2027-02-14', room: null }])
   })
 })

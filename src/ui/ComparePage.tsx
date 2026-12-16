@@ -46,6 +46,8 @@ export function ComparePage() {
   }
   const shown = chosen.flatMap((id) => state.schedules.find((s) => s.id === id) ?? [])
   const columns: { schedule: Schedule; summary: ScheduleSummary }[] = shown.map((schedule) => ({ schedule, summary: summarize(schedule, state, groups) }))
+  // One color per course across every column.
+  const colors = new Map([...new Set(columns.flatMap((c) => c.summary.codes))].map((code, i) => [code, i]))
   const complete = (s: ScheduleSummary) => s.codes.length > 0 && !s.check.missing.length
 
   const best = (row: Row): number | null => {
@@ -89,7 +91,7 @@ export function ComparePage() {
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Week</th>{columns.map(({ schedule, summary }) => <td key={schedule.id}><WeekCalendar compact groups={summary.selected} colors={summary.colors} blocks={schedule.blocks} conflicts={summary.check.conflicts} monday={null} onOpen={setOpenCourse} /></td>)}</tr>
+              <tr><th scope="row">Week</th>{columns.map(({ schedule, summary }) => <td key={schedule.id}><WeekCalendar compact groups={summary.selected} colors={colors} blocks={schedule.blocks} conflicts={summary.check.conflicts} monday={null} onOpen={setOpenCourse} /></td>)}</tr>
               <tr><th scope="row">Status</th>{columns.map(({ schedule, summary }) => <td key={schedule.id}><CheckStatus check={summary.check} /></td>)}</tr>
               {ROWS.map((row) => {
                 const top = best(row)
