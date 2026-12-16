@@ -1,0 +1,429 @@
+[
+ {
+  "id": "16637:55:Getafe",
+  "courseCode": "16637",
+  "label": "55",
+  "campus": "Getafe",
+  "language": null,
+  "professor": null,
+  "meetings": [
+   {
+    "id": "16637:55:Getafe:m1",
+    "kind": "lecture",
+    "sourceLabel": "MAGISTRAL (grupos 55 y 56)",
+    "weekday": 1,
+    "start": "14:30",
+    "end": "16:00",
+    "dateRanges": [
+     {
+      "start": "2027-02-01",
+      "end": "2027-03-15",
+      "room": "Aula 10.2.10"
+     },
+     {
+      "start": "2027-04-05",
+      "end": "2027-05-03",
+      "room": "Aula 10.2.10"
+     }
+    ],
+    "campus": null
+   },
+   {
+    "id": "16637:55:Getafe:m2",
+    "kind": "practice",
+    "sourceLabel": "PRÁCTICAS",
+    "weekday": 3,
+    "start": "16:15",
+    "end": "17:45",
+    "dateRanges": [
+     {
+      "start": "2027-01-27",
+      "end": "2027-03-17",
+      "room": "Aula 4.1.07"
+     },
+     {
+      "start": "2027-03-31",
+      "end": "2027-05-05",
+      "room": "Aula 4.1.07"
+     }
+    ],
+    "campus": null
+   }
+  ],
+  "complete": true,
+  "issues": [],
+  "provenance": {
+   "source": "uc3m-public-timetable",
+   "url": "https://aplicaciones.uc3m.es/horarios-web/publicacion/2026/porCentroPlanAsignatura.tt?plan=504&centro=1&asignatura=16637&tipoPer=C&valorPer=2",
+   "verifiedAt": "2026-12-16T01:05:00.000Z",
+   "importedAt": "2026-12-16T01:05:00.000Z",
+   "note": "Transcribed from the published page for International Studies (plan 504), opened in a browser."
+  }
+ },
+ {
+  "id": "16637:56:Getafe",
+  "courseCode": "16637",
+  "label": "56",
+  "campus": "Getafe",
+  "language": null,
+  "professor": null,
+  "meetings": [
+   {
+    "id": "16637:56:Getafe:m1",
+    "kind": "lecture",
+    "sourceLabel": "MAGISTRAL (grupos 55 y 56)",
+    "weekday": 1,
+    "start": "14:30",
+    "end": "16:00",
+    "dateRanges": [
+     {
+      "start": "2027-02-01",
+      "end": "2027-03-15",
+      "room": "Aula 10.2.10"
+     },
+     {
+      "start": "2027-04-05",
+      "end": "2027-05-03",
+      "room": "Aula 10.2.10"
+     }
+    ],
+    "campus": null
+   },
+   {
+    "id": "16637:56:Getafe:m2",
+    "kind": "practice",
+    "sourceLabel": "PRÁCTICAS",
+    "weekday": 2,
+    "start": "14:30",
+    "end": "16:00",
+    "dateRanges": [
+     {
+      "start": "2027-01-26",
+      "end": "2027-03-16",
+      "room": "Aula 6.1.05 BIS"
+     },
+     {
+      "start": "2027-03-30",
+      "end": "2027-05-04",
+      "room": "Aula 6.1.05 BIS"
+     }
+    ],
+    "campus": null
+   }
+  ],
+  "complete": true,
+  "issues": [],
+  "provenance": {
+   "source": "uc3m-public-timetable",
+   "url": "https://aplicaciones.uc3m.es/horarios-web/publicacion/2026/porCentroPlanAsignatura.tt?plan=504&centro=1&asignatura=16637&tipoPer=C&valorPer=2",
+   "verifiedAt": "2026-12-16T01:05:00.000Z",
+   "importedAt": "2026-12-16T01:05:00.000Z",
+   "note": "Transcribed from the published page for International Studies (plan 504), opened in a browser."
+  }
+ },
+ {
+  "id": "16641:55:Getafe",
+  "courseCode": "16641",
+  "label": "55",
+  "campus": "Getafe",
+  "language": null,
+  "professor": null,
+  "meetings": [
+   {
+    "id": "16641:55:Getafe:m1",
+    "kind": "lecture",
+    "sourceLabel": "MAGISTRAL (grupos 55,56 y 57)",
+    "weekday": 1,
+    "start": "10:45",
+    "end": "12:15",
+    "dateRanges": [
+     {
+      "start": "2027-02-01",
+      "end": "2027-03-15",
+      "room": "Aula 9.2.5"
+     },
+     {
+      "start": "2027-04-05",
+      "end": "2027-05-03",
+      "room": "Aula 9.2.5"
+     }
+    ],
+    "campus": null
+   },
+   {
+    "id": "16641:55:Getafe:m2",
+    "kind": "practice",
+    "sourceLabel": "PRÁCTICAS",
+    "weekday": 3,
+    "start": "10:45",
+    "end": "12:15",
+    "dateRanges": [
+     {
+      "start": "2027-01-27",
+      "end": "2027-03-17",
+      "room": "Aula 9.1.5"
+     },
+     {
+      "start": "2027-03-31",
+      "end": "2027-05-05",
+      "room": "Aula 9.1.5"
+     }
+    ],
+    "campus": null
+   }
+  ],
+  "complete": true,
+  "issues": [],
+  "provenance": {
+   "source": "uc3m-public-timetable",
+   "url": "https://aplicaciones.uc3m.es/horarios-web/publicacion/2026/porCentroPlanAsignatura.tt?plan=504&centro=1&asignatura=16641&tipoPer=C&valorPer=2",
+   "verifiedAt": "2026-12-16T01:05:00.000Z",
+   "importedAt": "2026-12-16T01:05:00.000Z",
+   "note": "Transcribed from the published page for International Studies (plan 504), opened in a browser."
+  }
+ },
+ {
+  "id": "16641:56:Getafe",
+  "courseCode": "16641",
+  "label": "56",
+  "campus": "Getafe",
+  "language": null,
+  "professor": null,
+  "meetings": [
+   {
+    "id": "16641:56:Getafe:m1",
+    "kind": "lecture",
+    "sourceLabel": "MAGISTRAL (grupos 55,56 y 57)",
+    "weekday": 1,
+    "start": "10:45",
+    "end": "12:15",
+    "dateRanges": [
+     {
+      "start": "2027-02-01",
+      "end": "2027-03-15",
+      "room": "Aula 9.2.5"
+     },
+     {
+      "start": "2027-04-05",
+      "end": "2027-05-03",
+      "room": "Aula 9.2.5"
+     }
+    ],
+    "campus": null
+   },
+   {
+    "id": "16641:56:Getafe:m2",
+    "kind": "practice",
+    "sourceLabel": "PRÁCTICAS",
+    "weekday": 3,
+    "start": "12:30",
+    "end": "14:00",
+    "dateRanges": [
+     {
+      "start": "2027-01-27",
+      "end": "2027-03-17",
+      "room": "Aula 9.1.5"
+     },
+     {
+      "start": "2027-03-31",
+      "end": "2027-05-05",
+      "room": "Aula 9.1.5"
+     }
+    ],
+    "campus": null
+   }
+  ],
+  "complete": true,
+  "issues": [],
+  "provenance": {
+   "source": "uc3m-public-timetable",
+   "url": "https://aplicaciones.uc3m.es/horarios-web/publicacion/2026/porCentroPlanAsignatura.tt?plan=504&centro=1&asignatura=16641&tipoPer=C&valorPer=2",
+   "verifiedAt": "2026-12-16T01:05:00.000Z",
+   "importedAt": "2026-12-16T01:05:00.000Z",
+   "note": "Transcribed from the published page for International Studies (plan 504), opened in a browser."
+  }
+ },
+ {
+  "id": "16641:57:Getafe",
+  "courseCode": "16641",
+  "label": "57",
+  "campus": "Getafe",
+  "language": null,
+  "professor": null,
+  "meetings": [
+   {
+    "id": "16641:57:Getafe:m1",
+    "kind": "lecture",
+    "sourceLabel": "MAGISTRAL (grupos 55,56 y 57)",
+    "weekday": 1,
+    "start": "10:45",
+    "end": "12:15",
+    "dateRanges": [
+     {
+      "start": "2027-02-01",
+      "end": "2027-03-15",
+      "room": "Aula 9.2.5"
+     },
+     {
+      "start": "2027-04-05",
+      "end": "2027-05-03",
+      "room": "Aula 9.2.5"
+     }
+    ],
+    "campus": null
+   },
+   {
+    "id": "16641:57:Getafe:m2",
+    "kind": "practice",
+    "sourceLabel": "PRÁCTICAS",
+    "weekday": 3,
+    "start": "14:30",
+    "end": "16:00",
+    "dateRanges": [
+     {
+      "start": "2027-01-27",
+      "end": "2027-03-17",
+      "room": "Aula 9.1.7"
+     },
+     {
+      "start": "2027-03-31",
+      "end": "2027-05-05",
+      "room": "Aula 9.1.7"
+     }
+    ],
+    "campus": null
+   }
+  ],
+  "complete": true,
+  "issues": [],
+  "provenance": {
+   "source": "uc3m-public-timetable",
+   "url": "https://aplicaciones.uc3m.es/horarios-web/publicacion/2026/porCentroPlanAsignatura.tt?plan=504&centro=1&asignatura=16641&tipoPer=C&valorPer=2",
+   "verifiedAt": "2026-12-16T01:05:00.000Z",
+   "importedAt": "2026-12-16T01:05:00.000Z",
+   "note": "Transcribed from the published page for International Studies (plan 504), opened in a browser."
+  }
+ },
+ {
+  "id": "19615:55:Getafe",
+  "courseCode": "19615",
+  "label": "55",
+  "campus": "Getafe",
+  "language": null,
+  "professor": null,
+  "meetings": [
+   {
+    "id": "19615:55:Getafe:m1",
+    "kind": "lecture",
+    "sourceLabel": "MAGISTRAL (grupos 55 y 56)",
+    "weekday": 2,
+    "start": "16:15",
+    "end": "17:45",
+    "dateRanges": [
+     {
+      "start": "2027-01-26",
+      "end": "2027-03-16",
+      "room": "Aula 10.2.1"
+     },
+     {
+      "start": "2027-03-30",
+      "end": "2027-05-04",
+      "room": "Aula 10.2.1"
+     }
+    ],
+    "campus": null
+   },
+   {
+    "id": "19615:55:Getafe:m2",
+    "kind": "practice",
+    "sourceLabel": "PRÁCTICAS",
+    "weekday": 1,
+    "start": "16:15",
+    "end": "17:45",
+    "dateRanges": [
+     {
+      "start": "2027-02-01",
+      "end": "2027-03-15",
+      "room": "Aula 9.1.6"
+     },
+     {
+      "start": "2027-04-05",
+      "end": "2027-05-03",
+      "room": "Aula 9.1.6"
+     }
+    ],
+    "campus": null
+   }
+  ],
+  "complete": true,
+  "issues": [],
+  "provenance": {
+   "source": "uc3m-public-timetable",
+   "url": "https://aplicaciones.uc3m.es/horarios-web/publicacion/2026/porCentroPlanAsignatura.tt?plan=504&centro=1&asignatura=19615&tipoPer=C&valorPer=2",
+   "verifiedAt": "2026-12-16T01:05:00.000Z",
+   "importedAt": "2026-12-16T01:05:00.000Z",
+   "note": "Transcribed from the published page for International Studies (plan 504), opened in a browser."
+  }
+ },
+ {
+  "id": "19615:56:Getafe",
+  "courseCode": "19615",
+  "label": "56",
+  "campus": "Getafe",
+  "language": null,
+  "professor": null,
+  "meetings": [
+   {
+    "id": "19615:56:Getafe:m1",
+    "kind": "lecture",
+    "sourceLabel": "MAGISTRAL (grupos 55 y 56)",
+    "weekday": 2,
+    "start": "16:15",
+    "end": "17:45",
+    "dateRanges": [
+     {
+      "start": "2027-01-26",
+      "end": "2027-03-16",
+      "room": "Aula 10.2.1"
+     },
+     {
+      "start": "2027-03-30",
+      "end": "2027-05-04",
+      "room": "Aula 10.2.1"
+     }
+    ],
+    "campus": null
+   },
+   {
+    "id": "19615:56:Getafe:m2",
+    "kind": "practice",
+    "sourceLabel": "PRÁCTICAS",
+    "weekday": 1,
+    "start": "18:00",
+    "end": "19:30",
+    "dateRanges": [
+     {
+      "start": "2027-02-01",
+      "end": "2027-03-15",
+      "room": "Aula 9.1.17"
+     },
+     {
+      "start": "2027-04-05",
+      "end": "2027-05-03",
+      "room": "Aula 9.1.17"
+     }
+    ],
+    "campus": null
+   }
+  ],
+  "complete": true,
+  "issues": [],
+  "provenance": {
+   "source": "uc3m-public-timetable",
+   "url": "https://aplicaciones.uc3m.es/horarios-web/publicacion/2026/porCentroPlanAsignatura.tt?plan=504&centro=1&asignatura=19615&tipoPer=C&valorPer=2",
+   "verifiedAt": "2026-12-16T01:05:00.000Z",
+   "importedAt": "2026-12-16T01:05:00.000Z",
+   "note": "Transcribed from the published page for International Studies (plan 504), opened in a browser."
+  }
+ }
+]

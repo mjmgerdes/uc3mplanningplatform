@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Personal and source material. This repository is PUBLIC: keep these local.
+UC3M.html
+/public/evidence/
+/src/data/personal.local.json
+/private/
+*.backup.json
+uc3m-planner-backup*.json
+.claude/settings.local.json

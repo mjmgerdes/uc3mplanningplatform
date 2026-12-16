@@ -1,0 +1,9 @@
+{
+ "requirements": [
+  { "id": "example-course", "label": "Example course requirement", "detail": "Needs one approved course.", "unit": "courses", "needed": 1, "stages": ["lsa", "major"], "creditSource": "um-credits", "distributions": [], "done": false, "notes": "" },
+  { "id": "example-credits", "label": "Example distribution credits", "detail": "Amount unknown until confirmed.", "unit": "credits", "needed": null, "stages": ["lsa"], "creditSource": "um-credits", "distributions": ["SS"], "done": false, "notes": "" }
+ ],
+ "transferEvaluations": [],
+ "majorApprovals": [],
+ "schedules": []
+}
