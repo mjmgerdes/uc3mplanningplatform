@@ -15,3 +15,4 @@ UC3M.html
 *.backup.json
 uc3m-planner-backup*.json
 .claude/settings.local.json
+.vercel/

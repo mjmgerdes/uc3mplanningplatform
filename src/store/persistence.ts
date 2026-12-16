@@ -40,17 +40,17 @@ export interface LoadResult {
 }
 
 /** An unreadable save is moved aside, never overwritten. */
-export function load(storage: Storage): LoadResult {
+export function load(storage: Storage, storageKey = STORAGE_KEY): LoadResult {
   let text: string | null
   try {
-    text = storage.getItem(STORAGE_KEY)
+    text = storage.getItem(storageKey)
   } catch {
     return { state: null, problem: 'Browser storage is unavailable, so changes will not be saved. Export a backup before closing.' }
   }
   if (text === null) return { state: null, problem: null }
   const result = deserialize(text)
   if (result.ok) return { state: result.data, problem: null }
-  const key = `${STORAGE_KEY}-unreadable-${Date.now()}`
+  const key = `${storageKey}-unreadable-${Date.now()}`
   try {
     storage.setItem(key, text)
   } catch {
@@ -59,9 +59,9 @@ export function load(storage: Storage): LoadResult {
   return { state: null, problem: `Saved data could not be read (${result.errors[0]}). A copy was kept in browser storage as "${key}".` }
 }
 
-export function save(storage: Storage, state: PlannerState): string | null {
+export function save(storage: Storage, state: PlannerState, storageKey = STORAGE_KEY): string | null {
   try {
-    storage.setItem(STORAGE_KEY, serialize(state))
+    storage.setItem(storageKey, serialize(state))
     return null
   } catch {
     return 'Changes could not be saved in this browser. Export a backup now.'

@@ -8,6 +8,7 @@ import { CSV_COLUMNS, groupsToCsv, parseTimetableCsv, parseTimetableJson, review
 import { initialState } from '../store/defaults.ts'
 import { deserialize, serialize } from '../store/persistence.ts'
 import { groupTimes } from './BuilderPage.tsx'
+import { AccountSection, useAccount } from './Account.tsx'
 import { download, titleOf } from './bits.tsx'
 import { usePlanner } from './context.tsx'
 
@@ -131,6 +132,7 @@ function TimetableImport() {
 }
 
 function Backup() {
+  const account = useAccount()
   const { state, update } = usePlanner()
   const [errors, setErrors] = useState<string[]>([])
   const [message, setMessage] = useState('')
@@ -138,7 +140,7 @@ function Backup() {
   return (
     <section>
       <h2>Backup</h2>
-      <p>Everything you enter is saved in this browser automatically. Export a backup to move it or keep it safe. It contains your approvals and notes, so keep it private.</p>
+      <p>{account ? 'Everything you enter is saved to your account automatically. Restore a backup here to bring in a planner from another copy of this app.' : 'Everything you enter is saved in this browser automatically. Export a backup to move it or keep it safe.'} A backup contains your approvals and notes, so keep it private.</p>
       <div className="row">
         <button className="primary" onClick={() => download(`uc3m-planner-backup-${today()}.json`, serialize(state, undefined, 2), 'application/json')}>Export backup</button>
         <label className="file">Restore a backup
@@ -187,6 +189,7 @@ export function DataPage() {
         </ul>
       </section>
       <Backup />
+      <AccountSection />
       <section>
         <h2>Catalogue check</h2>
         <p className={ok ? '' : 'error'}>{listings} listings and {courses.length} unique courses, {ok ? 'matching' : 'NOT matching'} the expected {EXPECTED_LISTINGS} and {EXPECTED_COURSES}.</p>

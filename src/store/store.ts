@@ -26,10 +26,14 @@ export class PlannerStore {
   private snapshot: Snapshot
   private lastKey: string | null = null
   private storage: Storage
+  private storageKey: string
+  /** Called after each change made here, but not for state adopted from another tab or device. */
+  onCommit: ((savedLocally: boolean) => void) | null = null
 
-  constructor(storage: Storage, initial: () => PlannerState) {
+  constructor(storage: Storage, initial: () => PlannerState, storageKey = STORAGE_KEY) {
     this.storage = storage
-    const loaded = load(storage)
+    this.storageKey = storageKey
+    const loaded = load(storage, storageKey)
     this.state = loaded.state ?? initial()
     this.problem = loaded.problem
     this.snapshot = this.makeSnapshot()
@@ -81,10 +85,14 @@ export class PlannerStore {
 
   /** Another tab saved: adopt its state so the tabs cannot overwrite each other with stale data. */
   handleStorageEvent = (e: Pick<StorageEvent, 'key' | 'newValue'>) => {
-    if (e.key !== STORAGE_KEY || !e.newValue) return
+    if (e.key !== this.storageKey || !e.newValue) return
     const result = deserialize(e.newValue)
-    if (!result.ok) return
-    this.state = result.data
+    if (result.ok) this.adopt(result.data)
+  }
+
+  /** Show state saved elsewhere. Undo history no longer applies to it. */
+  adopt(state: PlannerState) {
+    this.state = state
     this.past = []
     this.future = []
     this.lastKey = null
@@ -93,8 +101,9 @@ export class PlannerStore {
 
   private commit(state: PlannerState) {
     this.state = state
-    const failure = save(this.storage, state)
+    const failure = save(this.storage, state, this.storageKey)
     if (failure) this.problem = failure
+    this.onCommit?.(!failure)
     this.emit()
   }
 

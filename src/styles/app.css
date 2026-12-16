@@ -306,3 +306,6 @@ button.added { background: var(--accent-soft); border-color: transparent; color:
   .brand { display: none; }
   .saved { columns: 1; }
 }
+
+.gate { max-width: 460px; margin: 14vh auto 0; padding: 0 20px; display: grid; gap: 14px; justify-items: start; }
+.sync { white-space: nowrap; }

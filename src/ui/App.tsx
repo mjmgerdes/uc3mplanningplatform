@@ -6,6 +6,7 @@ import { ComparePage } from './ComparePage.tsx'
 import { TransferPage } from './TransferPage.tsx'
 import { GraduationPage } from './GraduationPage.tsx'
 import { DataPage } from './DataPage.tsx'
+import { AccountMenu, SyncBanner } from './Account.tsx'
 import { PAGES, usePlanner, type Page } from './context.tsx'
 
 const VIEWS: Record<Page, () => ReactNode> = {
@@ -66,6 +67,7 @@ export function App() {
           {active && <span className="active-name" title="Active schedule">{active.name}</span>}
           <button onClick={store.undo} disabled={!undoLabel} title={undoLabel ? `Undo: ${undoLabel}` : 'Nothing to undo'}>Undo</button>
           <button onClick={store.redo} disabled={!redoLabel} title={redoLabel ? `Redo: ${redoLabel}` : 'Nothing to redo'}>Redo</button>
+          <AccountMenu />
         </div>
       </header>
       {problem && (
@@ -73,6 +75,7 @@ export function App() {
           {problem} <button onClick={store.dismissProblem}>Dismiss</button>
         </div>
       )}
+      <SyncBanner />
       <main>
         <ErrorBoundary key={page}>
           <View />

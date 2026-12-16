@@ -1,6 +1,6 @@
 # Madrid Planner
 
-A personal course planner for a Spring 2027 exchange semester at Universidad Carlos III de Madrid (UC3M). It runs entirely in your browser: no account, server, or paid service.
+A personal course planner for a Spring 2027 exchange semester at Universidad Carlos III de Madrid (UC3M). It runs two ways from the same code: on your own computer with no account, or as a website where people sign in with Google and each person's plans are saved to their own account.
 
 - **Catalogue:** 474 English and bilingual courses from 571 degree listings, with search, filters, and the original screenshots
 - **Schedule Builder:** weekly calendar, group selection, locks, teaching weeks, unavailable time, conflict checks, undo/redo, `.ics` export
@@ -38,7 +38,18 @@ You can also import CSV (download the template in Data Management) or JSON, or e
 
 The app does not download UC3M pages itself: the registration system requires a student login, and the public timetable site's `robots.txt` asks automated tools to stay away. It never registers you for anything.
 
-## Your data
+## The website with accounts
+
+Accounts turn on when a build has `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` (see `.env.example`). Both are public values. Without them the app runs locally, as above.
+
+- **Hosting:** Vercel builds every push to `main`. Deploy only from GitHub, not from a folder holding personal files.
+- **Database:** Supabase. `supabase/migrations/` creates one table, `planner_states`, with one row per account that only its owner can read or change through the app.
+- **Sign-in:** Google, set up in Supabase under Authentication > Sign In / Providers. Anyone with a Google account can join.
+- **Saving:** each change is saved in the browser first, then sent to the account. If two devices changed the planner, the app asks which version to keep.
+- **Moving a local planner:** export a backup locally, then restore it on the website in Data Management.
+- Supabase pauses free projects after about a week of little use and emails the owner first. Restore it from the Supabase dashboard.
+
+## Your data on your own computer
 
 - Changes save automatically in this browser, for this address only. Use **Data Management > Export backup** regularly.
 - This repository is public. Approvals, requirements, and plans belong in `src/data/personal.local.json`, which Git ignores. Copy `src/data/personal.example.json` to start one. It is read only on first launch or after **Reset to starting data**.

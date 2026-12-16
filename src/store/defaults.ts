@@ -34,10 +34,16 @@ const BASE: PlannerState = {
   preferences: DEFAULT_PREFERENCES,
 }
 
-/** Optional git-ignored file with approvals, requirements and plans. See personal.example.json. */
+/** True when the build is connected to accounts, so many people share the same code. */
+export const HAS_ACCOUNTS = Boolean(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY)
+
+/**
+ * Optional git-ignored file with approvals, requirements and plans. See personal.example.json.
+ * One person's file must never reach a shared site, so vite.config.ts blanks it in builds with accounts.
+ */
 const personalFiles = import.meta.glob('../data/personal.local.json', { eager: true, import: 'default' })
 
-export function initialState(personal: unknown = Object.values(personalFiles)[0]): PlannerState {
+export function initialState(personal: unknown = HAS_ACCOUNTS ? undefined : Object.values(personalFiles)[0]): PlannerState {
   const merged = { ...BASE, ...(personal as Partial<PlannerState> | undefined) }
   const parsed = plannerStateSchema.safeParse(merged)
   if (!parsed.success) throw new Error(`personal.local.json is invalid: ${describeZodError(parsed.error).join('; ')}`)

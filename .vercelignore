@@ -1,0 +1,9 @@
+UC3M.html
+public/evidence
+private
+src/data/personal.local.json
+*.backup.json
+uc3m-planner-backup*.json
+.env*
+node_modules
+dist

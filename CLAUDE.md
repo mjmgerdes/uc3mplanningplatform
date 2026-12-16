@@ -1,6 +1,6 @@
 # Madrid Planner: guide for future sessions
 
-Local-first React + TypeScript (strict) + Vite app for planning a Spring 2027 exchange semester at UC3M. No backend. Read this before changing anything.
+Local-first React + TypeScript (strict) + Vite app for planning a Spring 2027 exchange semester at UC3M. Runs locally without a backend, or as a Vercel site with Google sign-in and Supabase. Read this before changing anything.
 
 ## Accuracy rules (do not break)
 
@@ -17,6 +17,16 @@ Local-first React + TypeScript (strict) + Vite app for planning a Spring 2027 ex
 ## Privacy
 
 The GitHub repository is **public**. Git-ignored and never to be committed: `UC3M.html`, `public/evidence/`, `src/data/personal.local.json`, `private/`, backups. Keep personal approvals and requirements out of code, tests, docs, and commit messages. `tests/catalogue.test.ts` fails if such files are tracked.
+
+`personal.local.json` is bundled into local builds. `vite.config.ts` blanks it when accounts are on; keep that, and deploy only from GitHub.
+
+## Accounts
+
+- `HAS_ACCOUNTS` (`src/store/defaults.ts`) is true when both `VITE_SUPABASE_*` values are set. Tests force them empty.
+- `src/store/accountSync.ts`: browser copy first, then the account. Rows carry a `revision`; a save based on an old one is refused and the person chooses. Never overwrite a newer row silently, and never start empty when the account cannot be read.
+- `src/store/supabase.ts` is the only file that talks to Supabase. `src/ui/Account.tsx` holds the sign-in screen, status, sign-out, and account deletion.
+- Database changes go in `supabase/migrations/`. Row level security is the only thing separating users: test it after any change. Only publishable keys belong in this app.
+- `delete_my_account()` is intentionally callable by signed-in users and deletes only the caller. Supabase's advisor warns about it.
 
 ## Layout
 
