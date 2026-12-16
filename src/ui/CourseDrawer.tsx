@@ -1,3 +1,4 @@
+import { HAS_ACCOUNTS } from '../store/defaults.ts'
 import { useEffect, useRef, useState } from 'react'
 import { courseMap } from '../data/catalogue.ts'
 import { courseTitle } from '../domain/courses.ts'
@@ -178,7 +179,7 @@ export function CourseDrawer({ code }: { code: string }) {
                 <td>{l.campus}</td>
                 <td className="links">
                   <a href={officialPageUrl(code, l.degreeCode, l.campus)} target="_blank" rel="noreferrer">Timetable</a>
-                  <button className="link" aria-expanded={evidence === l.id} onClick={() => setEvidence(evidence === l.id ? null : l.id)}>Screenshot</button>
+                  {!HAS_ACCOUNTS && <button className="link" aria-expanded={evidence === l.id} onClick={() => setEvidence(evidence === l.id ? null : l.id)}>Screenshot</button>}
                 </td>
               </tr>
             ))}
